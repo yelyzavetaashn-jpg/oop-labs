@@ -1,4 +1,3 @@
-
 #include "cube.h"
 
 // Конструктор каркасного куба
@@ -15,14 +14,13 @@ void Cube::draw(QPainter &painter) const
     painter.setPen(QPen(Qt::black, 1));
     painter.setBrush(Qt::NoBrush);
 
-    // Визначення розмірів передньої грані
+    // Визначення розмірів
     int width = endPoint.x() - startPoint.x();
     int height = endPoint.y() - startPoint.y();
 
-    // Зміщення задньої грані
     int offset = qMin(qAbs(width), qAbs(height)) / 3;
 
-    // Передній квадрат
+    // Передня грань
     QRect front(
         startPoint.x(),
         startPoint.y(),
@@ -30,7 +28,7 @@ void Cube::draw(QPainter &painter) const
         height
     );
 
-    // Задній квадрат
+    // Задня грань
     QRect back(
         startPoint.x() + offset,
         startPoint.y() - offset,
@@ -38,17 +36,16 @@ void Cube::draw(QPainter &painter) const
         height
     );
 
-    // Нормалізація прямокутників
     front = front.normalized();
     back = back.normalized();
 
-    // Малювання двох граней
-    painter.drawRect(front);
-    painter.drawRect(back);
+    // Використання класу Rectangle
+    Rectangle::drawFace(painter, front);
+    Rectangle::drawFace(painter, back);
 
-    // З'єднання відповідних кутів
-    painter.drawLine(front.topLeft(), back.topLeft());
-    painter.drawLine(front.topRight(), back.topRight());
-    painter.drawLine(front.bottomLeft(), back.bottomLeft());
-    painter.drawLine(front.bottomRight(), back.bottomRight());
+    // Використання класу Line
+    Line::drawEdge(painter, front.topLeft(), back.topLeft());
+    Line::drawEdge(painter, front.topRight(), back.topRight());
+    Line::drawEdge(painter, front.bottomLeft(), back.bottomLeft());
+    Line::drawEdge(painter, front.bottomRight(), back.bottomRight());
 }

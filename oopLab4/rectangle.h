@@ -2,16 +2,17 @@
 #define RECTANGLE_H
 
 #include "shape.h"
+#include <QRect>
 
-// Клас прямокутника, успадкований від Shape
 class Rectangle : virtual public Shape
 {
 public:
-    // Конструктор прямокутника
     Rectangle(QPoint start, QPoint end);
 
-    // Власна реалізація малювання прямокутника
     void draw(QPainter &painter) const override;
+
+    // Малювання окремої грані
+    void drawFace(QPainter &painter, const QRect &rect) const;
 };
 
 #endif

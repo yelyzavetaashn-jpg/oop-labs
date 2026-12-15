@@ -4,15 +4,16 @@
 
 #include "shape.h"
 
-// Клас еліпса, успадкований від Shape
 class Ellipse : virtual public Shape
 {
 public:
-    // Конструктор еліпса
     Ellipse(QPoint start, QPoint end);
 
-    // Власна реалізація малювання еліпса
+    // Малювання звичайного еліпса
     void draw(QPainter &painter) const override;
+
+    // Малювання кружечка
+    void drawCircle(QPainter &painter, QPoint center) const;
 };
 
 #endif

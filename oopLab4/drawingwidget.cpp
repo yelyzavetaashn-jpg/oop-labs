@@ -205,3 +205,12 @@ void DrawingWidget::mouseReleaseEvent(QMouseEvent *event)
         update();
     }
 }
+// Малювання білого кружечка з чорним контуром
+void Ellipse::drawCircle(QPainter &painter, QPoint center) const
+{
+    painter.setPen(Qt::black);
+    painter.setBrush(Qt::white);
+
+    painter.drawEllipse(center.x() - 5,
+                        center.y() - 5, 10, 10);
+}

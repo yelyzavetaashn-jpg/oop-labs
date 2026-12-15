@@ -1,15 +1,20 @@
 
 #include "line.h"
 
-// Передавання координат базовому класу
 Line::Line(QPoint start, QPoint end)
     : Shape(start, end)
 {
 }
 
-// Малювання суцільної чорної лінії
+// Малювання звичайної лінії
 void Line::draw(QPainter &painter) const
 {
     painter.setPen(Qt::black);
     painter.drawLine(startPoint, endPoint);
+}
+
+// Малювання окремого ребра
+void Line::drawEdge(QPainter &painter, QPoint start, QPoint end) const
+{
+    painter.drawLine(start, end);
 }
